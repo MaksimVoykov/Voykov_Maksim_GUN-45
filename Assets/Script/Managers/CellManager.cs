@@ -10,6 +10,7 @@ namespace Netologia.Necro.Managers
     {
         private Dictionary<CellNeighbour, Cell> _neighbours;
         private Cell[] _cells;
+        public Cell[] Cells => _cells;
         private Cell _selectedCell;
 
         [SerializeField]
@@ -30,6 +31,15 @@ namespace Netologia.Necro.Managers
             _selectedCell.SetSelect(_cellPaletteSettings.SelectCell);
         }
 
+        public void ResetSelectedCell()
+        {
+            if (_selectedCell == null)
+                return;
+
+            _selectedCell.ResetSelect();
+            _selectedCell = null;
+        }
+
         public Cell GetNeighbour(Cell cell, NeighbourType type)
         {
             var key = new CellNeighbour(type, cell);
@@ -48,9 +58,6 @@ namespace Netologia.Necro.Managers
             {
                 _cells[i].OnPointerClickEvent += HandleCellClicked;
 
-#if UNITY_EDITOR
-                _cells[i].OnPointerClickEvent += DebugOnPointerClick;
-#endif
 
                 for (int j = 0, jMax = _cells.Length; j < jMax; j++)
                 {
@@ -88,6 +95,7 @@ namespace Netologia.Necro.Managers
             }
 
             var units = FindObjectsOfType<Unit>();
+            
 
             foreach (var unit in units)
             {
@@ -111,23 +119,15 @@ namespace Netologia.Necro.Managers
                 if (closestCell != null)
                 {
                     unit.SetCell(closestCell);
+                   
                 }
             }
         }
 
-#if UNITY_EDITOR
         private void HandleCellClicked(Cell cell)
         {
             SelectCell(cell);
             OnCellClicked?.Invoke(cell);
         }
-
-#if UNITY_EDITOR
-        private void DebugOnPointerClick(Cell cell)
-        {
-            Debug.Log("Нажата клетка: " + cell.name);
-        }
-#endif
-#endif
     }
 }

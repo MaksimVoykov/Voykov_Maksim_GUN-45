@@ -16,6 +16,10 @@ public class InputManager : MonoBehaviour
     private float _restartTimer;
     private bool _isHolding;
 
+    public static event System.Action OnCancel;
+
+    public static event System.Action OnConfirm;
+
     [Inject]
     public void Construct(Controls controls)
     {
@@ -28,6 +32,10 @@ public class InputManager : MonoBehaviour
         _controls.Game.Restart.canceled += OnRestartCanceled;
         _controls.Game.Restart.performed += OnRestartPerformed;
 
+        _controls.Game.Cancel.performed += OnCancelPerformed;
+
+        _controls.Game.Confirm.performed += OnConfirmPerformed;
+
         _controls.Enable();
     }
 
@@ -37,7 +45,21 @@ public class InputManager : MonoBehaviour
         _controls.Game.Restart.canceled -= OnRestartCanceled;
         _controls.Game.Restart.performed -= OnRestartPerformed;
 
+        _controls.Game.Cancel.performed -= OnCancelPerformed;
+
+        _controls.Game.Confirm.performed -= OnConfirmPerformed;
+
         _controls.Disable();
+    }
+
+    private void OnCancelPerformed(InputAction.CallbackContext context)
+    {
+        OnCancel?.Invoke();
+    }
+
+    private void OnConfirmPerformed(InputAction.CallbackContext context)
+    {
+        OnConfirm?.Invoke();
     }
 
     private void Update()

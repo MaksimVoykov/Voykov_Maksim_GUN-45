@@ -13,6 +13,36 @@ namespace Netologia.Necro.Units
 
         public Cell Cell { get; private set; }
 
+        [SerializeField]
+        private Team _team;
+
+        [SerializeField]
+        private Material _kingMaterial;
+
+        private MeshRenderer _meshRenderer;
+
+        public Team Team => _team;
+
+        public bool IsKing { get; private set; }
+
+        public void BecomeKing()
+        {
+            IsKing = true;
+
+            if (_meshRenderer == null)
+                _meshRenderer = GetComponent<MeshRenderer>();
+
+            _meshRenderer.material = _kingMaterial;
+
+            Debug.Log(name + " стала дамкой!");
+        }
+
+
+        public void SetTeam(Team team)
+        {
+            _team = team;
+        }
+
         public event Action OnMoveEndCallback;
 
         private Coroutine _moveCoroutine;
@@ -48,8 +78,8 @@ namespace Netologia.Necro.Units
 
         private IEnumerator MoveCoroutine(Cell targetCell)
         {
-            Vector3 targetPosition = targetCell.transform.position;
-                                                                    
+            Vector3 targetPosition = new Vector3(targetCell.transform.position.x,transform.position.y,targetCell.transform.position.z);
+
 
             while (Vector3.Distance(transform.position, targetPosition) > 0.01f)
             {
@@ -80,6 +110,17 @@ namespace Netologia.Necro.Units
 
             if (Cell != null)
                 Cell.Unit = this;
+        }
+
+        public void Remove()
+        {
+            if (Cell != null)
+            {
+                Cell.Unit = null;
+                Cell = null;
+            }
+
+            Destroy(gameObject);
         }
 
     }

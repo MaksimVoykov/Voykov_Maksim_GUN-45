@@ -71,6 +71,7 @@ namespace Netologia.Necro.Controllers
         private SelectUnitCommand _selectUnitCommand = new SelectUnitCommand();
 
         private Cell _targetCell;
+        public Cell CheatTargetCell { get; private set; }
 
         private void HandleCellClicked(Cell cell)
         {
@@ -82,6 +83,11 @@ namespace Netologia.Necro.Controllers
 
             if (cell == null)
                 return;
+
+            if (cell.Unit != null && _currentPlayer != null && cell.Unit.Team != _currentPlayer.Team)
+            {
+                CheatTargetCell = cell;
+            }
 
             if (_selectedUnit == null)
             {

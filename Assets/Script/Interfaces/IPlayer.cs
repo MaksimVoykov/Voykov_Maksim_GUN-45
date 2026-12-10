@@ -1,4 +1,3 @@
-using Netologia.Necro;
 
 namespace Netologia.Necro.Interfaces
 {

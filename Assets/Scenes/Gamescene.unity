@@ -3846,7 +3846,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8835181072431956691, guid: 1b8c073bd762c0f40bf7de6d80dceaef, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4
+      value: 3.96
       objectReference: {fileID: 0}
     - target: {fileID: 8835181072431956691, guid: 1b8c073bd762c0f40bf7de6d80dceaef, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4965,6 +4965,7 @@ MonoBehaviour:
   _player2: {fileID: 1078015902}
   _cellManager: {fileID: 1172541237}
   _unitPrefab: {fileID: 0}
+  _cellPaletteSettings: {fileID: 11400000, guid: 0384cf97ccc1f8547bc413f462a5f9cb, type: 2}
 --- !u!4 &1510101007
 Transform:
   m_ObjectHideFlags: 0

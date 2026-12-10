@@ -1094,6 +1094,10 @@
       <Project>{71E45371-35DC-B8D2-5CBB-E853AAA387DF}</Project>
       <Name>Zenject</Name>
     </ProjectReference>
+    <ProjectReference Include="IngameDebugConsole.Editor.csproj">
+      <Project>{4354E834-04D0-6B97-92D7-BF8483255E6B}</Project>
+      <Name>IngameDebugConsole.Editor</Name>
+    </ProjectReference>
     <ProjectReference Include="Zenject-ReflectionBaking-Editor.csproj">
       <Project>{DB163804-1630-96B6-A4CE-C470710BAC07}</Project>
       <Name>Zenject-ReflectionBaking-Editor</Name>
@@ -1101,6 +1105,10 @@
     <ProjectReference Include="Zenject-PoolMonitor-Editor.csproj">
       <Project>{4916F32E-023B-301C-23A9-F260DE6E4A7C}</Project>
       <Name>Zenject-PoolMonitor-Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="IngameDebugConsole.Runtime.csproj">
+      <Project>{DB06A119-A6D6-8A87-471F-FBAB5123B8D7}</Project>
+      <Name>IngameDebugConsole.Runtime</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

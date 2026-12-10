@@ -17,14 +17,11 @@ namespace Netologia.Necro
 
         public event Action<Cell> OnPointerClickEvent;
 
-        public void SetSelect(Material material)
-        => (_select.enabled, _select.sharedMaterial) = (true, material);
+        public void SetSelect(Material material) => (_select.enabled, _select.sharedMaterial) = (true, material);
 
-        public void ResetSelect()
-        => (_select.enabled) = (false);
+        public void ResetSelect() => (_select.enabled) = (false);
 
-        public void OnPointerClick(PointerEventData eventData)
-        => OnPointerClickEvent?.Invoke(this);
+        public void OnPointerClick(PointerEventData eventData) => OnPointerClickEvent?.Invoke(this);
 
         public void OnPointerEnter(PointerEventData eventData)
         {

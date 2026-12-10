@@ -13,9 +13,7 @@ namespace Netologia.Necro.Controllers.Commands
 
             SelectedCell = cell;
 
-            UnityEngine.Debug.Log(
-                "Команда выбора шашки: " + cell.Unit.name
-            );
+            UnityEngine.Debug.Log( "Команда выбора шашки: " + cell.Unit.name);
         }
 
         public void Reset()

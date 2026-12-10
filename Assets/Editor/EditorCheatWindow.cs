@@ -3,7 +3,6 @@ using Netologia.Necro.Controllers;
 using Netologia.Necro.Managers;
 using Netologia.Necro.Units;
 using UnityEditor;
-using UnityEngine;
 using UnityEngine.InputSystem;
 using Debug = UnityEngine.Debug;
 

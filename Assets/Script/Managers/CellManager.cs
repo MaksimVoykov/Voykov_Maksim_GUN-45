@@ -27,7 +27,6 @@ namespace Netologia.Necro.Managers
                 _selectedCell.ResetSelect();
 
             _selectedCell = cell;
-
             _selectedCell.SetSelect(_cellPaletteSettings.SelectCell);
         }
 
@@ -128,6 +127,25 @@ namespace Netologia.Necro.Managers
         {
             SelectCell(cell);
             OnCellClicked?.Invoke(cell);
+        }
+
+        public void HighlightCell(Cell cell, Material material)
+        {
+            if (cell == null || material == null)
+                return;
+
+            cell.SetSelect(material);
+        }
+
+        public void ClearHighlights()
+        {
+            foreach (var cell in _cells)
+            {
+                if (cell != null)
+                    cell.ResetSelect();
+            }
+
+            _selectedCell = null;
         }
     }
 }

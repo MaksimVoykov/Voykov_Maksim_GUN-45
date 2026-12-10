@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5b8c20267937454a902e412aae7aea2, type: 3}
   m_Name: New CellPaletteSettings
   m_EditorClassIdentifier: 
-  <SelectCell>k__BackingField: {fileID: 0}
-  <MoveCell>k__BackingField: {fileID: 0}
-  <AttackCell>k__BackingField: {fileID: 0}
-  <MoveAndAttackCell>k__BackingField: {fileID: 0}
+  <SelectCell>k__BackingField: {fileID: 2100000, guid: 05f62a9d20f1bdf42b88b5d6a3b33788, type: 2}
+  <MoveCell>k__BackingField: {fileID: 2100000, guid: 3b45fcce5e6e9b04db8a42f29837b47d, type: 2}
+  <AttackCell>k__BackingField: {fileID: 2100000, guid: 57a6a7186e6930c43b6e08c2f6aca373, type: 2}
+  <MoveAndAttackCell>k__BackingField: {fileID: 2100000, guid: 26548dcb6b594d2449399162f1981b4d, type: 2}
